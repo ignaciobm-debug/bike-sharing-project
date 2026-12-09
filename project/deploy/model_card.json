@@ -1,0 +1,168 @@
+{
+  "model_version": "bike-part3-v1",
+  "family": "Ridge",
+  "parameters": {
+    "model__alpha": 1
+  },
+  "year_used": true,
+  "features": [
+    "hr",
+    "weekday",
+    "workingday",
+    "holiday",
+    "mnth",
+    "season",
+    "yr"
+  ],
+  "raw_schema": [
+    "hr",
+    "weekday",
+    "workingday",
+    "holiday",
+    "mnth",
+    "season",
+    "yr"
+  ],
+  "training_period": [
+    "2011-01-01",
+    "2012-09-30"
+  ],
+  "test_period": [
+    "2012-10-01",
+    "2012-12-31"
+  ],
+  "dataset_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+  "random_state": 42,
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3",
+    "plotly": "7.2.0"
+  },
+  "cv_mae": 81.39336138958404,
+  "nested_mae": 93.80274333787811,
+  "nested_sd": 29.264043523087693,
+  "test_results": [
+    {
+      "Model": "Historical rule",
+      "MAE": 102.01594709173085,
+      "RMSE": 137.21595895601723,
+      "Bias": -44.698575333353354,
+      "R2": 0.5003848941990734,
+      "Weighted 2:1": 175.37320830427294
+    },
+    {
+      "Model": "Part 2 frozen model",
+      "MAE": 81.8885012070836,
+      "RMSE": 110.69305785989839,
+      "Bias": -32.86701347042514,
+      "R2": 0.674862486403601,
+      "Weighted 2:1": 139.26625854583796
+    },
+    {
+      "Model": "Part 3 selected model",
+      "MAE": 87.24948872500457,
+      "RMSE": 117.60647725648674,
+      "Bias": 26.792949563044306,
+      "R2": 0.6329807922031214,
+      "Weighted 2:1": 117.4777583059847
+    }
+  ],
+  "test_improvement_pct": 14.474656941084474,
+  "part2_improvement_pct": -6.546691463266419,
+  "peak_results": [
+    {
+      "Model": "Historical rule",
+      "Recall": 0.1976284584980237,
+      "Precision": 0.819672131147541,
+      "Misses": 203,
+      "False alerts": 11,
+      "Alert cost": 417
+    },
+    {
+      "Model": "Part 2 frozen model",
+      "Recall": 0.4624505928853755,
+      "Precision": 0.8931297709923665,
+      "Misses": 136,
+      "False alerts": 14,
+      "Alert cost": 286
+    },
+    {
+      "Model": "Part 3 point",
+      "Recall": 0.5731225296442688,
+      "Precision": 0.838150289017341,
+      "Misses": 108,
+      "False alerts": 28,
+      "Alert cost": 244
+    },
+    {
+      "Model": "Part 3 alert policy",
+      "Recall": 0.9960474308300395,
+      "Precision": 0.19399538106235567,
+      "Misses": 1,
+      "False alerts": 1047,
+      "Alert cost": 1049
+    }
+  ],
+  "policy": {
+    "offset": 93.99190577296486,
+    "residual_low": -108.415591836709,
+    "residual_high": 243.92608891321126,
+    "coverage_test": 0.8129981606376456,
+    "peak_reference": 488.0,
+    "alert_trigger": 200,
+    "underweight": 2,
+    "approval": "experimental; not approved for automated action"
+  },
+  "historical_profile": {
+    "6:0": 18.36180904522613,
+    "6:1": 99.5802752293578,
+    "7:0": 41.39303482587065,
+    "7:1": 281.9334862385321,
+    "8:0": 101.23383084577114,
+    "8:1": 458.11009174311926,
+    "9:0": 167.22388059701493,
+    "9:1": 232.78440366972478,
+    "10:0": 252.18905472636817,
+    "10:1": 131.0275229357798,
+    "11:0": 309.089552238806,
+    "11:1": 152.7591743119266,
+    "12:0": 358.6268656716418,
+    "12:1": 192.23340961098398,
+    "13:0": 364.2985074626866,
+    "13:1": 190.89473684210526,
+    "14:0": 356.8258706467662,
+    "14:1": 175.95881006864988,
+    "15:0": 351.9800995024876,
+    "15:1": 190.98169336384439,
+    "16:0": 346.2487562189055,
+    "16:1": 280.7009132420091,
+    "17:0": 321.64179104477614,
+    "17:1": 512.2899543378995,
+    "18:0": 282.65,
+    "18:1": 484.5766590389016,
+    "19:0": 236.1,
+    "19:1": 344.82608695652175,
+    "20:0": 177.45,
+    "20:1": 248.0938215102975,
+    "21:0": 143.785,
+    "21:1": 185.66361556064072,
+    "22:0": 117.515,
+    "22:1": 137.69565217391303,
+    "23:0": 86.165,
+    "23:1": 87.21281464530892
+  },
+  "fallback_mean": 237.6399058577406,
+  "limits": [
+    "2011\u20132012 retrospective only",
+    "system-wide recorded rentals, not station availability",
+    "no live weather or demographic data",
+    "test already reported in Part 2"
+  ],
+  "created_utc": "2026-12-09T12:02:34.901962+00:00",
+  "model_sha256": "c5852c32fe8bc1b79984157dece776269faaf85a6906661a234e4b31af7b39fe",
+  "lookup_sha256": "8e7b8bc9a36e279c2999b7b10331c8d9b1d62f4adefa53b1747ba1cdf452839d"
+}

@@ -1,0 +1,5 @@
+provider,route,monthly_usd_before_free_tier
+Google Cloud,Cloud Run Jobs + Scheduler,0.136
+Google Cloud,Cloud Run API,0.0807
+Google Cloud,Cloud Run Streamlit,2.8627
+AWS,Lightsail Linux 2 GB shared (batch/API/app),12.0

@@ -1,0 +1,15 @@
+# Tested versions. PyArrow is required for the calendar lookup; Plotly for charts.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+plotly==7.2.0
+pyarrow==26.0.1
+fastapi==0.141.1
+uvicorn==0.52.1
+streamlit==1.68.0
+httpx==0.28.1
+threadpoolctl==3.6.0
+nbformat==5.11.1
+ipykernel==7.4.0

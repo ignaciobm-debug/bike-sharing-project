@@ -1,0 +1,120 @@
+{
+  "matched_requests": 16,
+  "batch_seconds": 0.12135927199983598,
+  "api_median_seconds": 0.009845479499972498,
+  "api_max_seconds": 0.01707106300000305,
+  "invalid_requests": [
+    {
+      "Case": "hour 25",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": "hour must be an integer from 6 to 23"
+      }
+    },
+    {
+      "Case": "hour 5",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": "hour must be an integer from 6 to 23"
+      }
+    },
+    {
+      "Case": "bad date",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": "date is not a valid calendar date"
+      }
+    },
+    {
+      "Case": "missing hour",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "hour"
+            ],
+            "msg": "Field required",
+            "input": {
+              "date": "2012-09-24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Case": "unknown date",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": "date outside the historical demo (2011-01-01 to 2012-12-31)"
+      }
+    },
+    {
+      "Case": "string hour",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "hour"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": "8"
+          }
+        ]
+      }
+    },
+    {
+      "Case": "extra target",
+      "Expected": 422,
+      "Actual": 422,
+      "Response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "cnt"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      }
+    },
+    {
+      "Case": "wrong API key",
+      "Expected": 401,
+      "Actual": 401,
+      "Response": {
+        "detail": "Missing or invalid API key"
+      }
+    },
+    {
+      "Case": "missing API key",
+      "Expected": 401,
+      "Actual": 401,
+      "Response": {
+        "detail": "Missing or invalid API key"
+      }
+    },
+    {
+      "Case": "missing server configuration",
+      "Expected": 503,
+      "Actual": 503,
+      "Response": {
+        "detail": "API key not configured"
+      }
+    }
+  ]
+}
